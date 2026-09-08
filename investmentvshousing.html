@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mutual Fund vs. Homeownership Calculator · New Grad Finances</title>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=DM+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#0d9488;--green:#22c55e;--green-glow:rgba(34,197,94,0.22);
+  --bg:#f0f2f0;--surface:#f6f5f1;--stone:#292524;--muted:#78716c;--border:#dde3dd;
+  --red:#dc2626;--pos:#0d9488;--amber:#d97706;
+  --amber-bg:#fefce8;--amber-row-border:#fde68a;
+  --indigo-bg:#eef2ff;--indigo-row-border:#c7d2fe;
+  --navy:#1c2b3a;
+  --input-bg:#dbeafe;--input-border:#3b82f6;--input-text:#1e3a8a;
+  --calc-bg:#f3f4f6;--calc-text:#6b7280;
+  --mono:"DM Mono",monospace;--sans:"Carlito","Calibri",sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--stone);padding:0 0 3rem;min-height:100vh}
+.shell{max-width:920px;margin:0 auto;padding:0 1rem}
+
+/* ── HEADER ── */
+.site-header{position:sticky;top:0;z-index:200;background:#0d111a;border-bottom:2px solid #0d9488;padding:.75rem 1.5rem;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hdr-logo{width:42px;height:42px;border-radius:50%;border:2px solid rgba(13,148,136,.5);background:#0d1520;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-home{display:flex;align-items:center;gap:14px;flex:1;text-decoration:none}
+.hdr-home:hover .hdr-name{opacity:.85}
+.hdr-name{font-size:15px;font-weight:700;letter-spacing:.08em;color:#fff;text-transform:uppercase;line-height:1.2}
+.hdr-name span{color:#4a9fd4}
+.hdr-tag{font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:2px}
+.hdr-badge{display:flex;align-items:center;gap:.45rem;background:rgba(13,148,136,.15);border:1px solid rgba(13,148,136,.35);color:#5eead4;font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;padding:4px 11px;border-radius:999px;flex-shrink:0}
+.hdr-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:#5eead4;flex-shrink:0}
+
+/* ── LEGEND ── */
+.legend{display:flex;gap:16px;margin-top:1.1rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.legend-swatch{width:28px;height:14px;border-radius:4px;flex-shrink:0}
+
+/* ── SHARED TIMELINE ── */
+.timeline-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem 1.25rem;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.timeline-label{font-size:13px;font-weight:700;color:var(--stone)}
+.timeline-note{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ── SCENARIO GRID (grid-cols-1 lg:grid-cols-2) ── */
+.scenario-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+@media(min-width:1024px){.scenario-grid{grid-template-columns:1fr 1fr}}
+
+.scenario-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.scenario-header{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:.8rem 1.25rem;font-weight:600}
+.scenario-header.fund{background:var(--indigo-bg);color:#3730a3;border-bottom:1px solid var(--indigo-row-border)}
+.scenario-header.home{background:var(--amber-bg);color:#92400e;border-bottom:1px solid var(--amber-row-border)}
+.scenario-sub{font-family:var(--sans);font-size:10.5px;font-weight:400;text-transform:none;letter-spacing:0;opacity:.75;display:block;margin-top:2px}
+
+.input-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1.25rem;border-bottom:1px solid var(--border);gap:1rem}
+.input-label{font-size:12.5px;color:var(--stone)}
+.input-note{font-size:10.5px;color:var(--muted);margin-top:1px}
+.input-row input{width:110px}
+.input-unit-wrap{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.input-unit{font-size:10px;color:var(--muted);white-space:nowrap}
+
+.editable{font-family:var(--mono);font-size:13px;font-weight:700;border:2px solid var(--input-border);background:var(--input-bg);color:var(--input-text);text-align:right;border-radius:6px;padding:5px 8px;outline:none;cursor:text}
+.editable:focus{border-color:#1d4ed8;background:#eff6ff;box-shadow:0 0 0 4px rgba(29,78,216,0.22)}
+
+.result-section{background:var(--calc-bg);padding:.3rem 0}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 1.25rem;font-size:11.5px;color:var(--calc-text);font-style:italic}
+.result-row b{font-family:var(--mono);font-size:12.5px;font-style:normal;color:var(--calc-text);font-weight:600}
+.result-row.highlight{background:rgba(0,0,0,.035);font-style:normal}
+.result-row.highlight span{font-weight:700;color:var(--stone);font-style:normal;font-size:12.5px}
+.result-row.highlight b{font-size:15px}
+.result-row b.pos{color:var(--pos)}
+.result-row b.neg{color:var(--red)}
+
+.scenario-headline{background:var(--navy);padding:1rem 1.25rem}
+.scenario-headline-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.3rem}
+.scenario-headline-val{font-family:var(--mono);font-size:24px;font-weight:600;color:#fff;letter-spacing:-.02em}
+
+/* ── SUMMARY CALLOUT ── */
+.summary-callout{background:var(--indigo-bg);border:2px solid #4338ca;box-shadow:0 0 0 4px rgba(67,56,202,.1);border-radius:14px;padding:1.3rem 1.4rem;margin-bottom:16px}
+.summary-tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#3730a3;background:#fff;border:1px solid #c7d2fe;border-radius:999px;padding:3px 10px;margin-bottom:.8rem}
+.summary-headline{font-family:var(--mono);font-size:clamp(20px,4.2vw,26px);font-weight:600;letter-spacing:-.02em;margin-bottom:.9rem;line-height:1.3}
+.summary-detail{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:.9rem}
+.summary-detail-item{flex:1;min-width:220px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem}
+.summary-detail-label{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.summary-detail-val{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--stone)}
+.summary-verdict{font-size:13px;line-height:1.6;color:var(--stone)}
+
+/* ── EXPORT ── */
+.export-row{display:flex;gap:8px;margin-top:.5rem;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:13px;font-weight:700;padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--stone);cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--border)}
+
+@media(max-width:520px){
+  .input-row input{width:96px}
+  .scenario-headline-val{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<!-- Sticky Header -->
+<div class="site-header">
+  <a href="index.html" class="hdr-home">
+    <div class="hdr-logo">
+      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+        <circle cx="19" cy="14" r="10" stroke="#0d9488" stroke-width="1.5" fill="none"></circle>
+        <path d="M11 14 L19 6 L27 14" stroke="#4db8c8" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M16 14 L19 10 L22 14" stroke="#4db8c8" stroke-width="1.2" fill="none" stroke-linecap="round"></path>
+        <path d="M19 10 L19 24" stroke="#4db8c8" stroke-width="1" stroke-dasharray="2 2"></path>
+        <rect x="17.5" y="4.5" width="3" height="2.5" rx=".4" fill="#0d9488"></rect>
+        <line x1="8" y1="24" x2="30" y2="24" stroke="#0d9488" stroke-width="1.2"></line>
+        <line x1="6" y1="24" x2="8" y2="24" stroke="#0d9488" stroke-width="2" stroke-linecap="round"></line>
+        <line x1="30" y1="24" x2="32" y2="24" stroke="#0d9488" stroke-width="2" stroke-linecap="round"></line>
+      </svg>
+    </div>
+    <div class="hdr-brand">
+      <div class="hdr-name">New Grad <span>Finances</span></div>
+      <div class="hdr-tag">Plan Today. Build Tomorrow.</div>
+    </div>
+  </a>
+  <div class="hdr-badge">Always free</div>
+</div>
+
+<div class="shell">
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-swatch" style="background:#dbeafe;border:2px solid #3b82f6;box-shadow:0 0 0 2px rgba(59,130,246,0.2)"></div>Blue = enter your data</div>
+    <div class="legend-item"><div class="legend-swatch" style="background:#f3f4f6;border:1px solid #d3d0c9"></div>Gray = auto-calculated</div>
+  </div>
+
+  <!-- SHARED HOLDING PERIOD -->
+  <div class="timeline-card">
+    <div>
+      <div class="timeline-label">⏱ Holding Period</div>
+      <div class="timeline-note">shared horizon for both scenarios below</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <input class="editable" id="holding-years" value="5" oninput="calc()" style="width:70px">
+      <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">years</span>
+    </div>
+  </div>
+
+  <!-- SIDE-BY-SIDE SCENARIOS -->
+  <div class="scenario-grid">
+
+    <!-- SCENARIO A -->
+    <div class="scenario-card">
+      <div class="scenario-header fund">📈 Scenario A<span class="scenario-sub">Mutual Fund &amp; Renting</span></div>
+
+      <div class="input-row"><div class="input-label">Capital invested</div><input class="editable" id="capital-invested" value="500000" oninput="calc()"></div>
+      <div class="input-row"><div class="input-label">Annual return rate</div><input class="editable" id="annual-return-rate" value="8.0" oninput="calc()"></div>
+      <div class="input-row"><div class="input-label">Capital gains tax rate</div><input class="editable" id="capgains-rate" value="15.0" oninput="calc()"></div>
+      <div class="input-row"><div class="input-label">Monthly rent</div><input class="editable" id="monthly-rent" value="2500" oninput="calc()"></div>
+      <div class="input-row"><div class="input-label">Annual rental expenses</div><input class="editable" id="annual-rental-expenses" value="500" oninput="calc()"></div>
+      <div class="input-row">
+        <div><div class="input-label">Pest control</div><div class="input-note">enter annual</div></div>
+        <div class="input-unit-wrap"><input class="editable" id="pest-a" value="150" oninput="calc()"><span class="input-unit">/yr</span></div>
+      </div>
+      <div class="input-row">
+        <div><div class="input-label">Other</div><div class="input-note">parking, storage, amenity fees, etc.</div></div>
+        <div class="input-unit-wrap"><input class="editable" id="other-a" value="0" oninput="calc()"><span class="input-unit">/mo</span></div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-row"><span>Gross monthly yield</span><b id="a-gross">$3,333</b></div>
+        <div class="result-row"><span>Monthly tax owed</span><b id="a-tax">−$500</b></div>
+        <div class="result-row"><span>Net monthly yield</span><b id="a-netyield">$2,833</b></div>
+        <div class="result-row"><span>Total monthly housing cost</span><b id="a-housing">−$2,542</b></div>
+        <div class="result-row highlight"><span>Net monthly cash flow</span><b id="a-cashflow">$292</b></div>
+        <div class="result-row"><span>Total cash flow, <span class="years-label">5</span> yrs</span><b id="a-totalcf">$17,500</b></div>
+      </div>
+
+      <div class="scenario-headline">
+        <div class="scenario-headline-label">Net Portfolio Value (<span class="years-label">5</span>yr)</div>
+        <div class="scenario-headline-val" id="a-final">$517,500</div>
+      </div>
+    </div>
+
+    <!-- SCENARIO B -->
+    <div class="scenario-card">
+      <div class="scenario-header home">🏠 Scenario B<span class="scenario-sub">Homeownership (All-Cash)</span></div>
+
+      <div class="input-row"><div class="input-label">Home purchase price</div><input class="editable" id="home-price" value="500000" oninput="calc()"></div>
+      <div class="input-row"><div class="input-label">Annual appreciation rate</div><input class="editable" id="annual-appreciation-rate" value="3.0" oninput="calc()"></div>
+      <div class="input-row">
+        <div><div class="input-label">HOA dues</div></div>
+        <div class="input-unit-wrap"><input class="editable" id="hoa-mo" value="0" oninput="calc()"><span class="input-unit">/mo</span></div>
+      </div>
+      <div class="input-row">
+        <div><div class="input-label">Homeowners insurance</div><div class="input-note">enter annual · ≈<span id="ins-mo-hint">$167</span>/mo</div></div>
+        <div class="input-unit-wrap"><input class="editable" id="annual-insurance" value="2000" oninput="calc()"><span class="input-unit">/yr</span></div>
+      </div>
+      <div class="input-row">
+        <div><div class="input-label">Property tax</div><div class="input-note">enter annual · ≈<span id="tax-mo-hint">$417</span>/mo</div></div>
+        <div class="input-unit-wrap"><input class="editable" id="annual-property-tax" value="5000" oninput="calc()"><span class="input-unit">/yr</span></div>
+      </div>
+      <div class="input-row">
+        <div><div class="input-label">Pool maintenance</div></div>
+        <div class="input-unit-wrap"><input class="editable" id="pool-mo" value="0" oninput="calc()"><span class="input-unit">/mo</span></div>
+      </div>
+      <div class="input-row">
+        <div><div class="input-label">Lawn maintenance</div></div>
+        <div class="input-unit-wrap"><input class="editable" id="lawn-mo" value="40" oninput="calc()"><span class="input-unit">/mo</span></div>
+      </div>
+      <div class="input-row"><div class="input-label">Annual maintenance &amp; repairs</div><input class="editable" id="annual-maintenance-repairs" value="1500" oninput="calc()"></div>
+      <div class="input-row">
+        <div><div class="input-label">Pest control</div><div class="input-note">enter annual</div></div>
+        <div class="input-unit-wrap"><input class="editable" id="pest-b" value="180" oninput="calc()"><span class="input-unit">/yr</span></div>
+      </div>
+      <div class="input-row">
+        <div><div class="input-label">Other</div><div class="input-note">special assessments, extra coverage, etc.</div></div>
+        <div class="input-unit-wrap"><input class="editable" id="other-b" value="0" oninput="calc()"><span class="input-unit">/yr</span></div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-row"><span>Home value at end</span><b id="b-value">$579,637</b></div>
+        <div class="result-row"><span>Total equity gain</span><b id="b-equitygain">$79,637</b></div>
+        <div class="result-row"><span>Total monthly out-of-pocket</span><b id="b-outofpocket">$1,325</b></div>
+        <div class="result-row highlight"><span>Net monthly cash flow</span><b id="b-cashflow">−$1,325</b></div>
+        <div class="result-row"><span>Total expenses paid, <span class="years-label">5</span> yrs</span><b id="b-totalexp">−$79,500</b></div>
+      </div>
+
+      <div class="scenario-headline">
+        <div class="scenario-headline-label">Net Asset Value (<span class="years-label">5</span>yr)</div>
+        <div class="scenario-headline-val" id="b-final">$500,137</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY COMPARISON CALLOUT -->
+  <div class="summary-callout">
+    <div class="summary-tag">💡 the comparison</div>
+    <div class="summary-headline" id="summary-headline" style="color:#3730a3">Scenario A wins by $17,363</div>
+    <div class="summary-detail">
+      <div class="summary-detail-item">
+        <div class="summary-detail-label">Scenario A — liquid</div>
+        <div class="summary-detail-val" id="summary-a-val" style="color:#3730a3">$517,500</div>
+      </div>
+      <div class="summary-detail-item">
+        <div class="summary-detail-label">Scenario B — illiquid (home equity)</div>
+        <div class="summary-detail-val" id="summary-b-val" style="color:#92400e">$500,137</div>
+      </div>
+    </div>
+    <div class="summary-verdict" id="summary-verdict">After 5 years, the mutual fund scenario leaves you with $517,500 in fully liquid assets, versus $500,137 in home equity (illiquid — only realized by selling) from the all-cash purchase. The mutual fund also throws off $292/mo in spendable cash flow today; the home does not.</div>
+  </div>
+
+  <div class="export-row">
+    <button class="btn" onclick="window.print()">Print / Save PDF 🖨</button>
+  </div>
+
+  <p style="margin-top:1.5rem;font-size:11px;color:var(--muted);text-align:center;font-family:var(--mono)">newgradfinances.com · plan today. build tomorrow.</p>
+
+  <div style="margin-top:1.5rem;padding:1.1rem 1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-size:0.76rem;color:var(--muted);line-height:1.7;font-family:var(--sans)">
+    <strong style="color:var(--stone)">Estimates only.</strong> This is a simplified, non-compounding model: Scenario A's monthly yield is calculated once from your original capital invested and held flat for the full holding period (it does not compound or reinvest cash flow year over year). Scenario B assumes an all-cash purchase with no mortgage, and does not net out selling costs from the ending home value. Home appreciation is not taxed in this model; investment gains are taxed monthly at your capital gains rate assumption. This tool ignores income taxes on rental deductions, property tax deductions, and moving costs. Always consult a licensed financial advisor for personalized guidance.<br><br>
+    Questions or feedback? <a href="mailto:asiyufy@south.edu" style="color:var(--accent);text-decoration:none">asiyufy@south.edu</a>
+  </div>
+
+</div>
+
+<script>
+/* ── calculateScenarios: pure calculation helper ──
+   Exported via module.exports for Node-based unit testing;
+   the module.exports guard is a no-op in the browser. */
+function calculateScenarios(inputs){
+  const capitalInvested=inputs.capitalInvested;
+  const annualReturnRate=inputs.annualReturnRate;
+  const capitalGainsTaxRate=inputs.capitalGainsTaxRate;
+  const monthlyRent=inputs.monthlyRent;
+  const annualRentalExpenses=inputs.annualRentalExpenses;
+  const pestControlA=inputs.pestControlA;
+  const otherMonthlyA=inputs.otherMonthlyA;
+  const homePurchasePrice=inputs.homePurchasePrice;
+  const annualAppreciationRate=inputs.annualAppreciationRate;
+  const hoaMonthly=inputs.hoaMonthly;
+  const annualHomeownersInsurance=inputs.annualHomeownersInsurance;
+  const annualPropertyTax=inputs.annualPropertyTax;
+  const poolMonthly=inputs.poolMonthly;
+  const lawnMonthly=inputs.lawnMonthly;
+  const annualMaintenanceRepairs=inputs.annualMaintenanceRepairs;
+  const pestControlB=inputs.pestControlB;
+  const otherAnnualB=inputs.otherAnnualB;
+  const holdingPeriodYears=inputs.holdingPeriodYears;
+
+  // Scenario A: Mutual Fund & Renting
+  const grossMonthlyYield=(capitalInvested*(annualReturnRate/100))/12;
+  const monthlyTaxOwed=grossMonthlyYield*(capitalGainsTaxRate/100);
+  const netMonthlyYield=grossMonthlyYield-monthlyTaxOwed;
+  const totalMonthlyHousingCost=monthlyRent+(annualRentalExpenses/12)+(pestControlA/12)+otherMonthlyA;
+  const aNetMonthlyCashFlow=netMonthlyYield-totalMonthlyHousingCost;
+  const total5YearCashFlow=aNetMonthlyCashFlow*(holdingPeriodYears*12);
+  const netPortfolioValue5Yr=capitalInvested+total5YearCashFlow;
+
+  // Scenario B: Homeownership (All-Cash)
+  const homeValueAtEnd=homePurchasePrice*Math.pow(1+(annualAppreciationRate/100),holdingPeriodYears);
+  const totalEquityGain=homeValueAtEnd-homePurchasePrice;
+  const totalMonthlyOutofPocket=hoaMonthly+poolMonthly+lawnMonthly+(annualHomeownersInsurance/12)+(annualPropertyTax/12)+(annualMaintenanceRepairs/12)+(pestControlB/12)+(otherAnnualB/12);
+  const bNetMonthlyCashFlow=-totalMonthlyOutofPocket;
+  const totalExpensesPaidOverTerm=totalMonthlyOutofPocket*(holdingPeriodYears*12);
+  const netAssetValue5Yr=homeValueAtEnd-totalExpensesPaidOverTerm;
+
+  return{
+    scenarioA:{grossMonthlyYield,monthlyTaxOwed,netMonthlyYield,totalMonthlyHousingCost,
+      netMonthlyCashFlow:aNetMonthlyCashFlow,total5YearCashFlow,netPortfolioValue5Yr},
+    scenarioB:{homeValueAtEnd,totalEquityGain,totalMonthlyOutofPocket,
+      netMonthlyCashFlow:bNetMonthlyCashFlow,totalExpensesPaidOverTerm,netAssetValue5Yr}
+  };
+}
+if(typeof module!=='undefined'){module.exports={calculateScenarios};}
+
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function fmt(n){return usd.format(Math.round(n));}
+function fmtSigned(n){return (n<0?'−':'')+usd.format(Math.round(Math.abs(n)));}
+
+// Reads a field, defaulting invalid/empty input to 0 (never NaN).
+function readRaw(id){
+  const el=document.getElementById(id);
+  if(!el)return 0;
+  const n=parseFloat((el.value||'').replace(/,/g,''));
+  return isNaN(n)?0:n;
+}
+// Non-negative fields: currency amounts and the holding period can't be negative.
+function readNonNeg(id){return Math.max(0,readRaw(id));}
+
+function calc(){
+  const inputs={
+    capitalInvested:readNonNeg('capital-invested'),
+    annualReturnRate:readRaw('annual-return-rate'),
+    capitalGainsTaxRate:readNonNeg('capgains-rate'),
+    monthlyRent:readNonNeg('monthly-rent'),
+    annualRentalExpenses:readNonNeg('annual-rental-expenses'),
+    pestControlA:readNonNeg('pest-a'),
+    otherMonthlyA:readNonNeg('other-a'),
+    homePurchasePrice:readNonNeg('home-price'),
+    annualAppreciationRate:readRaw('annual-appreciation-rate'),
+    hoaMonthly:readNonNeg('hoa-mo'),
+    annualHomeownersInsurance:readNonNeg('annual-insurance'),
+    annualPropertyTax:readNonNeg('annual-property-tax'),
+    poolMonthly:readNonNeg('pool-mo'),
+    lawnMonthly:readNonNeg('lawn-mo'),
+    annualMaintenanceRepairs:readNonNeg('annual-maintenance-repairs'),
+    pestControlB:readNonNeg('pest-b'),
+    otherAnnualB:readNonNeg('other-b'),
+    holdingPeriodYears:readNonNeg('holding-years')
+  };
+
+  const {scenarioA:a,scenarioB:b}=calculateScenarios(inputs);
+
+  document.querySelectorAll('.years-label').forEach(el=>el.textContent=inputs.holdingPeriodYears);
+  document.getElementById('ins-mo-hint').textContent=fmt(inputs.annualHomeownersInsurance/12);
+  document.getElementById('tax-mo-hint').textContent=fmt(inputs.annualPropertyTax/12);
+
+  document.getElementById('a-gross').textContent=fmt(a.grossMonthlyYield);
+  document.getElementById('a-tax').textContent=fmtSigned(-a.monthlyTaxOwed);
+  document.getElementById('a-netyield').textContent=fmt(a.netMonthlyYield);
+  document.getElementById('a-housing').textContent=fmtSigned(-a.totalMonthlyHousingCost);
+  const aFlowEl=document.getElementById('a-cashflow');
+  aFlowEl.textContent=fmtSigned(a.netMonthlyCashFlow);
+  aFlowEl.className=a.netMonthlyCashFlow>=0?'pos':'neg';
+  document.getElementById('a-totalcf').textContent=fmtSigned(a.total5YearCashFlow);
+  document.getElementById('a-final').textContent=fmt(a.netPortfolioValue5Yr);
+
+  document.getElementById('b-value').textContent=fmt(b.homeValueAtEnd);
+  document.getElementById('b-equitygain').textContent=fmt(b.totalEquityGain);
+  document.getElementById('b-outofpocket').textContent=fmt(b.totalMonthlyOutofPocket);
+  const bFlowEl=document.getElementById('b-cashflow');
+  bFlowEl.textContent=fmtSigned(b.netMonthlyCashFlow);
+  bFlowEl.className=b.netMonthlyCashFlow>=0?'pos':'neg';
+  document.getElementById('b-totalexp').textContent=fmtSigned(-b.totalExpensesPaidOverTerm);
+  document.getElementById('b-final').textContent=fmt(b.netAssetValue5Yr);
+
+  const diff=a.netPortfolioValue5Yr-b.netAssetValue5Yr;
+  const years=inputs.holdingPeriodYears;
+  const headlineEl=document.getElementById('summary-headline');
+  const verdictEl=document.getElementById('summary-verdict');
+  document.getElementById('summary-a-val').textContent=fmt(a.netPortfolioValue5Yr);
+  document.getElementById('summary-b-val').textContent=fmt(b.netAssetValue5Yr);
+
+  const cashFlowNote=a.netMonthlyCashFlow>=0
+    ?`The mutual fund also throws off ${fmt(a.netMonthlyCashFlow)}/mo in spendable cash flow today; the home does not.`
+    :`Neither scenario is cash-flow positive today: the mutual fund costs ${fmt(-a.netMonthlyCashFlow)}/mo and the home costs ${fmt(-b.netMonthlyCashFlow)}/mo out of pocket.`;
+
+  if(diff>=0){
+    headlineEl.textContent=`Scenario A wins by ${fmt(diff)}`;
+    headlineEl.style.color='#3730a3';
+    verdictEl.innerHTML=`After ${years} years, the mutual fund scenario leaves you with <b style="color:#3730a3">${fmt(a.netPortfolioValue5Yr)}</b> in fully liquid assets, versus <b style="color:#92400e">${fmt(b.netAssetValue5Yr)}</b> in home equity (illiquid — only realized by selling) from the all-cash purchase. ${cashFlowNote}`;
+  }else{
+    headlineEl.textContent=`Scenario B wins by ${fmt(-diff)}`;
+    headlineEl.style.color='#92400e';
+    verdictEl.innerHTML=`After ${years} years, the all-cash home purchase leaves you with <b style="color:#92400e">${fmt(b.netAssetValue5Yr)}</b> in home equity (illiquid — only realized by selling), versus <b style="color:#3730a3">${fmt(a.netPortfolioValue5Yr)}</b> in fully liquid assets from the mutual fund scenario. ${cashFlowNote}`;
+  }
+}
+
+calc();
+</script>
+
+</body>
+</html>
