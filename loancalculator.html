@@ -774,7 +774,7 @@
 <section class="hero">
   <div class="hero-eyebrow">Student Loan Repayment Calculator</div>
   <h1>Three Ways to Pay Off Your Student Loans</h1>
-  <p>Compare PSLF, Repayment Assistance Plan (RAP), and Standard Repayment side by side. Enter your numbers below.</p>
+  <p>Compare PSLF, Repayment Assistance Plan (RAP), and the Tiered Standard Plan side by side. Enter your numbers below.</p>
 </section>
 
 <!-- ===== MAIN ===== -->
@@ -823,18 +823,18 @@
       <div class="input-grid three">
 
         <div class="input-group">
-          <label for="hsaContrib">HSA Contribution<br><span class="hint">2026 max $4,400 self only, $8,750 family</span></label>
+          <label for="hsaContrib">HSA Contribution<br><span class="hint">2027 max $4,500 self only, $9,000 family</span></label>
           <div class="input-wrap">
             <span class="input-pre">$</span>
-            <input type="number" id="hsaContrib" class="has-pre" value="4400" min="0" max="8750" step="100" oninput="calculate()">
+            <input type="number" id="hsaContrib" class="has-pre" value="4500" min="0" max="9000" step="100" oninput="calculate()">
           </div>
         </div>
 
         <div class="input-group">
-          <label for="retirementContrib">401k / 403b Contribution<br><span class="hint">2026 max $24,500/yr</span></label>
+          <label for="retirementContrib">401k / 403b Contribution<br><span class="hint">2027 max $25,500/yr</span></label>
           <div class="input-wrap">
             <span class="input-pre">$</span>
-            <input type="number" id="retirementContrib" class="has-pre" value="500" min="0" max="24500" step="500" oninput="calculate()">
+            <input type="number" id="retirementContrib" class="has-pre" value="500" min="0" max="25500" step="500" oninput="calculate()">
           </div>
         </div>
 
@@ -861,14 +861,6 @@
           </div>
         </div>
 
-        <div class="input-group">
-          <label for="yr1AGIOverride">Year 1 AGI from Last Tax Return<br><span class="hint">optional: RAP uses your most recent return, which may be a student year</span></label>
-          <div class="input-wrap">
-            <span class="input-pre">$</span>
-            <input type="number" id="yr1AGIOverride" class="has-pre" value="" placeholder="use salary" min="0" step="500" oninput="calculate()">
-          </div>
-        </div>
-
       </div>
     </div>
 
@@ -877,7 +869,7 @@
       <div class="computed-item">
         <div class="c-label">Effective AGI (Year 1)</div>
         <div class="c-value" id="out-effectiveAGI" style="font-size:1.6rem;">—</div>
-        <div class="c-sub" id="out-agiNote">Used to calculate RAP bracket &amp; payment</div>
+        <div class="c-sub">Used to calculate RAP bracket &amp; payment</div>
       </div>
       <div class="computed-item">
         <div class="c-label">RAP Payment Rate (based on Effective AGI bracket)</div>
@@ -940,7 +932,7 @@
         <div class="forgiven-box">
           <div class="fg-label">Balance Forgiven (tax-free) after 10 years</div>
           <div class="fg-value" id="out-pslfForgiven">$287,770</div>
-          <div class="fg-note">Estimates assume all 120 payments qualify and employment remains continuously eligible. Requires qualifying employer, repayment plan, and loan type. For these borrowers, only RAP payments count; Tiered Standard payments do not.</div>
+          <div class="fg-note">Estimates assume all 120 payments qualify and employment remains continuously eligible. Requires qualifying employer, repayment plan, and loan type. For these borrowers, only RAP payments count; Tiered Standard payments do not. If you don't pick a plan, you are placed in Tiered Standard by default, so choose RAP to start earning PSLF credit.</div>
         </div>
         <div class="pros-cons">
           <div class="pc-heading pros">Pros</div>
@@ -1054,7 +1046,7 @@
           <ul class="pc-list pros">
             <li>Fixed, predictable payment every month</li>
             <li>No reliance on government programs</li>
-            <li>Lowest total interest of all options</li>
+            <li>Pays off the loan with no forgiveness needed</li>
             <li>Debt-free in <span id="out-stdYearsPro">—</span> years</li>
           </ul>
           <div class="pc-heading cons">Cons</div>
@@ -1170,7 +1162,7 @@
   <div class="adv-card">
     <div class="adv-badge">Advanced</div>
     <h2 class="adv-title">Employer Student Loan Contribution Calculator</h2>
-    <p class="adv-desc">Under IRC Section 127, made permanent by P.L. 119-21 (2025), employers can pay up to <strong>$5,250/year ($437.50/month)</strong> toward an employee's student loans, tax free to the employee. The $5,250 cap is shared with any tuition assistance your employer provides and is indexed for inflation starting in 2027. Enter your employer's annual contribution below to see how it accelerates your Standard Repayment payoff — using the loan details entered above.</p>
+    <p class="adv-desc">Under IRC Section 127, made permanent by P.L. 119-21 (2025), employers can pay up to <strong>$5,400/year ($450/month) in 2027</strong> toward an employee's student loans, tax free to the employee (the cap was $5,250 through 2026 and is now indexed for inflation). The cap is shared with any tuition assistance your employer provides. Enter your employer's annual contribution below to see how it speeds up your Tiered Standard payoff, using the loan details entered above.</p>
 
     <div class="adv-input-row">
       <div class="input-group">
@@ -1181,8 +1173,8 @@
         </div>
       </div>
       <div class="cares-note">
-        Section 127 max: <strong>$5,250 / yr</strong> ($437.50 / mo, tax free; 2026 limit)<br>
-        Applies on top of your Standard Repayment payment above.
+        Section 127 max: <strong>$5,400 / yr</strong> ($450 / mo, tax free; 2027 limit)<br>
+        Applies on top of your Tiered Standard payment above.
       </div>
     </div>
 
@@ -1191,7 +1183,7 @@
       <!-- Baseline: $0 employer -->
       <div class="compare-col baseline">
         <div class="compare-col-label">Baseline</div>
-        <div class="compare-col-title">Standard — $0 Employer</div>
+        <div class="compare-col-title">Tiered Standard, $0 Employer</div>
         <div class="compare-stats">
           <div class="cs-row">
             <span class="cs-label">Your monthly payment</span>
@@ -1223,7 +1215,7 @@
       <!-- With CARES employer contribution -->
       <div class="compare-col with-cares">
         <div class="compare-col-label">With Employer Contribution</div>
-        <div class="compare-col-title">Standard + Employer</div>
+        <div class="compare-col-title">Tiered Standard + Employer</div>
         <div class="compare-stats">
           <div class="cs-row">
             <span class="cs-label">Your monthly payment</span>
@@ -1280,9 +1272,9 @@
   <div class="acc-card">
     <div class="adv-badge">Advanced</div>
     <h2 class="adv-title">What If I Pay More Each Month?</h2>
-    <p class="adv-desc">How much would you need to pay per month to pay off your loan ahead of the Standard Repayment schedule? Each card shows the required monthly payment, the extra amount vs. your standard payment, and how much interest you save — all based on the loan details above.</p>
+    <p class="adv-desc">How much would you need to pay per month to pay off your loan ahead of the Tiered Standard schedule? Each card shows the required monthly payment, the extra amount vs. your standard payment, and how much interest you save — all based on the loan details above.</p>
     <div style="display:inline-flex;align-items:baseline;gap:0.6rem;background:var(--agg-bg);border:1px solid var(--agg-border);border-radius:8px;padding:0.6rem 1.1rem;margin-bottom:0.25rem;">
-      <span style="font-size:0.75rem;font-weight:600;color:var(--muted);">Your Standard Repayment payment:</span>
+      <span style="font-size:0.75rem;font-weight:600;color:var(--muted);">Your Tiered Standard payment:</span>
       <span id="acc-base-reminder" style="font-family:'Archivo',sans-serif;font-weight:900;font-size:1.35rem;color:var(--agg);">—<span style="font-size:0.7rem;font-weight:500;color:var(--dim)">/mo</span></span>
     </div>
 
@@ -1335,7 +1327,7 @@
         <div style="font-size:1.3rem;flex-shrink:0;">📉</div>
         <div>
           <div style="font-size:0.78rem;font-weight:700;color:var(--idr);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:0.2rem;">$50 Minimum Principal Match</div>
-          <div style="font-size:0.82rem;color:var(--muted);line-height:1.55;">Every month you make a full, on-time RAP payment, the government tops up your principal reduction to <strong style="color:var(--text);">$50</strong>, or to the amount of your payment if your payment is under $50 (a $10 payment lowers principal by about $10). You're always making real progress.</div>
+          <div style="font-size:0.82rem;color:var(--muted);line-height:1.55;">Every month you make a full, on-time RAP payment, the government tops up your principal reduction to <strong style="color:var(--text);">$50</strong>, or to the amount of your payment if your payment is under $50 (a $10 payment lowers principal by about $10). You're always making real progress.<br><strong style="color:var(--text);">Watch out:</strong> paying ahead (extra payments that cover future months) suspends both subsidies until your next annual recertification. If you want to pay extra, check with your servicer that it goes toward principal now rather than future payments.</div>
         </div>
       </div>
     </div>
@@ -1349,7 +1341,7 @@
 
   <!-- DISCLAIMER -->
   <div class="disclaimer">
-    <strong>Estimates only.</strong> PSLF estimates assume all 120 payments qualify and employment remains continuously eligible for the full 10-year period — actual eligibility depends on loan type, repayment plan, employer qualification, and payment timing; forgiven balance is tax-free. RAP (Repayment Assistance Plan) payments are based on AGI bracket percentages with a $10/month minimum for borrowers at or below $10,000 AGI, reduced by $50/month per dependent, and include the two government subsidies enacted in P.L. 119-21 (effective July 2026): unpaid monthly interest is waived (balance never grows due to underpayment), and principal is reduced by at least $50 (or by the payment amount, if less than $50) each month an on time payment is made. Under current federal law, RAP forgiveness after 30 years is taxable income; PSLF forgiveness is tax free. The Tiered Standard Plan uses fixed amortization on a term set by your loan balance with no income adjustments, and its payments do not count toward PSLF. Married borrowers are not modeled: filing jointly adds your spouse's income to AGI, and payments are split by loan balance if both spouses have federal loans. PSLF and RAP totals assume a 3% annual salary increase, causing payments to grow each year; Standard Repayment payments are fixed. This tool does not account for refinancing, loan consolidation, or the tax bill on forgiven RAP balances. Always consult a certified student loan advisor or financial planner for personalized guidance.<br><br>
+    <strong>Estimates only.</strong> PSLF estimates assume all 120 payments qualify and employment remains continuously eligible for the full 10-year period — actual eligibility depends on loan type, repayment plan, employer qualification, and payment timing; forgiven balance is tax-free. RAP (Repayment Assistance Plan) payments are based on AGI bracket percentages with a $10/month minimum for borrowers at or below $10,000 AGI, reduced by $50/month per dependent, and include the two government subsidies enacted in P.L. 119-21 (effective July 2026): unpaid monthly interest is waived (balance never grows due to underpayment), and principal is reduced by at least $50 (or by the payment amount, if less than $50) each month an on time payment is made (paying ahead suspends both subsidies until your next recertification). Under current federal law, RAP forgiveness after 30 years is taxable income; PSLF forgiveness is tax free. The Tiered Standard Plan uses fixed amortization on a term set by your loan balance with no income adjustments, and its payments do not count toward PSLF. Married borrowers are not modeled: filing jointly adds your spouse's income to AGI, and payments are split by loan balance if both spouses have federal loans. PSLF and RAP totals assume a 3% annual salary increase, causing payments to grow each year; Tiered Standard payments are fixed. This tool does not account for refinancing, loan consolidation, or the tax bill on forgiven RAP balances. Always consult a certified student loan advisor or financial planner for personalized guidance.<br><br>
     Reference: <a href="https://studentaid.gov/manage-loans/repayment/plans" target="_blank" rel="noopener noreferrer">studentaid.gov — Federal Repayment Plans</a> &nbsp;·&nbsp; <a href="https://www.forbes.com/sites/adamminsky/2026/05/29/two-new-tiered-repayment-plans-for-student-loans-launch-in-4-weeks-with-major-differences/" target="_blank" rel="noopener noreferrer">Forbes — Two New Tiered Repayment Plans (May 2026)</a>
   </div>
 
@@ -1420,16 +1412,11 @@
     const dependents = Math.max(0, parseInt(document.getElementById('numDependents').value)      || 0);
     const health     = Math.max(0, parseFloat(document.getElementById('healthPremiums').value)   || 0);
     const otherDed   = Math.max(0, parseFloat(document.getElementById('otherDeductions').value)  || 0);
-    const yr1Raw     = document.getElementById('yr1AGIOverride').value;
-    const hasYr1Override = yr1Raw !== '' && !isNaN(parseFloat(yr1Raw));
-    const yr1Override    = hasYr1Override ? Math.max(0, parseFloat(yr1Raw)) : 0;
     const monthRate  = rate / 12;
 
     /* Effective AGI = gross salary minus pre-tax deductions (HSA, 401k/403b, health premiums, other) */
     const totalDeductions = hsa + retirement + health + otherDed;
-    const salaryAGI       = Math.max(0, salary - totalDeductions);
-    /* Year 1 RAP uses the AGI on the most recent tax return if the user entered one */
-    const effectiveAGI    = hasYr1Override ? yr1Override : salaryAGI;
+    const effectiveAGI    = Math.max(0, salary - totalDeductions);
     /* Dependent reduction: $50/mo per dependent, applied after bracket rate */
     const dependentReduction = dependents * 50;
 
@@ -1437,10 +1424,8 @@
     const yr1Rate  = rapRate(effectiveAGI);
     const rapPmtY1 = Math.max(10, effectiveAGI * yr1Rate / 12 - dependentReduction);
 
-    /* Helper: effective AGI in any future year — salary grows 3%/yr, deductions fixed.
-       Year 0 uses the optional tax return AGI override when provided. */
+    /* Helper: effective AGI in any future year — salary grows 3%/yr, deductions fixed */
     function agiForYear(yr) {
-      if (yr === 0 && hasYr1Override) return yr1Override;
       return Math.max(0, salary * Math.pow(1.03, yr) - totalDeductions);
     }
 
@@ -1517,7 +1502,6 @@
 
     /* ---- Update DOM ---- */
     set('out-effectiveAGI', fmt(effectiveAGI));
-    set('out-agiNote', hasYr1Override ? 'From your last tax return (Year 1 only); later years use salary' : 'Used to calculate RAP bracket & payment');
     set('out-rapRate',    yr1Rate > 0 ? (yr1Rate * 100).toFixed(0) + '%' : '$10/mo flat');
     set('out-rapBracket', rapBracketLabel(effectiveAGI));
     set('out-rapPayment', fmt(rapPmtY1));
