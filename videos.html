@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Grad Finances — Video Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#0d9488;--navy:#1c2b3a;--stone:#292524;--muted:#78716c;
+  --border:#dde3dd;
+  --mono:"DM Mono",monospace;--sans:"Carlito","Calibri",sans-serif;
+}
+body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
+
+/* ── STICKY HEADER ── */
+.site-header{position:sticky;top:0;z-index:200;background:#0d111a;border-bottom:2px solid #0d9488;padding:.75rem 1.5rem;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hdr-logo{width:42px;height:42px;border-radius:50%;border:2px solid rgba(13,148,136,.5);background:#0d1520;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-home{display:flex;align-items:center;gap:14px;flex:1;text-decoration:none}
+.hdr-home:hover .hdr-name{opacity:.85}
+.hdr-name{font-size:14px;font-weight:700;letter-spacing:.08em;color:#fff;text-transform:uppercase;line-height:1.2}
+.hdr-name span{color:#4a9fd4}
+.hdr-tag{font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:2px}
+.hdr-link{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:#e2e8f0;text-decoration:none;padding:5px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;flex-shrink:0;transition:background .2s,border-color .2s}
+.hdr-link:hover,.hdr-link.active{background:rgba(13,148,136,.2);border-color:rgba(13,148,136,.6);color:#5eead4}
+.hdr-badge{display:flex;align-items:center;gap:.45rem;background:rgba(13,148,136,.15);border:1px solid rgba(13,148,136,.35);color:#5eead4;font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;padding:4px 11px;border-radius:999px;flex-shrink:0}
+.hdr-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:#5eead4;flex-shrink:0}
+@media(max-width:480px){.hdr-badge{display:none}.hdr-tag{display:none}}
+
+/* ── HERO ── */
+.hero{background:var(--navy);padding:2.75rem 1.5rem}
+.hero-inner{max-width:1000px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(13,148,136,.15);border:1px solid rgba(13,148,136,.38);color:#5eead4;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:1.1rem}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:#5eead4;flex-shrink:0}
+.hero h1{font-size:clamp(26px,5vw,38px);font-weight:700;color:#fff;line-height:1.25;margin-bottom:.75rem}
+.hero h1 span{color:#4a9fd4}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7;max-width:560px}
+
+/* ── GRID ── */
+.videos-section{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+.section-head{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-bottom:.8rem;border-bottom:1px solid var(--stone);margin-bottom:1.5rem}
+.video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+@media(max-width:900px){.video-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.video-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:#fff;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.video-card.hidden{display:none}
+
+.video-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;padding:0;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
+.video-card:hover,.video-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12);border-color:var(--accent);outline:none}
+.video-card[disabled]{cursor:default;opacity:.75}
+.video-card[disabled]:hover{transform:none;box-shadow:0 1px 3px rgba(0,0,0,.05);border-color:var(--border)}
+
+.thumb{position:relative;aspect-ratio:3/4;background:#0d111a;overflow:hidden}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35))}
+.thumb .play span{width:54px;height:54px;border-radius:50%;background:rgba(13,148,136,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .2s}
+.video-card:hover .play span{transform:scale(1.08)}
+.thumb .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.duration{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:4px}
+
+.card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.3rem}
+.card-topic{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card-title{font-size:16px;font-weight:700;color:var(--navy);line-height:1.3}
+.card-desc{font-size:12.5px;color:var(--muted);line-height:1.55}
+.card-credit{font-size:12px;color:var(--muted);font-style:italic}
+@media(max-width:640px){.card-title{font-size:14px}.card-body{padding:.75rem .8rem .9rem}}
+
+/* ── MODAL PLAYER ── */
+.modal{position:fixed;inset:0;z-index:500;background:rgba(5,8,14,.86);display:none;align-items:center;justify-content:center;padding:1.5rem}
+.modal.open{display:flex}
+.modal-inner{width:100%;max-width:960px;display:flex;flex-direction:column;align-items:center}
+.modal-top{width:100%}
+.modal-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
+.modal-title{color:#fff;font-size:17px;font-weight:700;line-height:1.3}
+.modal-close{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;cursor:pointer;flex-shrink:0}
+.modal-close:hover{background:rgba(255,255,255,.2)}
+.modal video{height:min(78vh,720px);width:auto;max-width:100%;border-radius:10px;background:#000;display:block}
+.modal-desc{color:rgba(255,255,255,.65);font-size:13px;line-height:1.6;margin-top:.6rem;width:100%;text-align:center}
+
+/* ── FOOTER ── */
+.site-footer{background:#0d111a;border-top:2px solid #0d9488;padding:2rem 1.5rem;text-align:center}
+.footer-logo-link{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;margin-bottom:.75rem}
+.footer-logo-circle{width:36px;height:36px;border-radius:50%;border:2px solid rgba(13,148,136,.5);background:#0d1520;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.footer-name{font-weight:700;font-size:.9rem;color:#fff;letter-spacing:.06em;text-transform:uppercase;font-family:var(--sans)}
+.site-footer p{font-size:.75rem;color:rgba(255,255,255,.4);line-height:1.7}
+.site-footer a{color:#5eead4;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<!-- Sticky Header -->
+<div class="site-header">
+  <a href="index.html" class="hdr-home">
+    <div class="hdr-logo">
+      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+        <circle cx="19" cy="14" r="10" stroke="#0d9488" stroke-width="1.5" fill="none"/>
+        <path d="M11 14 L19 6 L27 14" stroke="#4db8c8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M16 14 L19 10 L22 14" stroke="#4db8c8" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M19 10 L19 24" stroke="#4db8c8" stroke-width="1" stroke-dasharray="2 2"/>
+        <rect x="17.5" y="4.5" width="3" height="2.5" rx=".4" fill="#0d9488"/>
+        <line x1="8" y1="24" x2="30" y2="24" stroke="#0d9488" stroke-width="1.2"/>
+        <line x1="6" y1="24" x2="8" y2="24" stroke="#0d9488" stroke-width="2" stroke-linecap="round"/>
+        <line x1="30" y1="24" x2="32" y2="24" stroke="#0d9488" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="hdr-brand">
+      <div class="hdr-name">New Grad <span>Finances</span></div>
+      <div class="hdr-tag">Plan Today. Build Tomorrow.</div>
+    </div>
+  </a>
+  <a class="hdr-link active" href="videos.html">Videos</a>
+  <div class="hdr-badge">Always free</div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Video Library</div>
+    <h1>Short videos for<br><span>new graduates</span></h1>
+    <p class="hero-sub">Short clips from personal finance creators on student loans, debt, cars and investing. Tap any video to watch it right here.</p>
+  </div>
+</div>
+
+<!-- Videos -->
+<div class="videos-section">
+  <div class="section-head">All Videos</div>
+  <div class="filters" id="filters"></div>
+  <div class="video-grid" id="videoGrid"></div>
+  <p style="font-size:12px;color:var(--muted);margin-top:2rem;line-height:1.6;">Videos are shared for educational purposes and belong to their creators. Views expressed are the creators' own and are not financial advice.</p>
+</div>
+
+<!-- Modal player -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" id="modalClose" type="button">Close ✕</button>
+    </div>
+    <video id="player" controls playsinline preload="metadata"></video>
+    <div class="modal-desc" id="modalDesc"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <a href="index.html" class="footer-logo-link">
+    <div class="footer-logo-circle">
+      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+        <circle cx="19" cy="14" r="10" stroke="#0d9488" stroke-width="1.5" fill="none"/>
+        <path d="M11 14 L19 6 L27 14" stroke="#4db8c8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M16 14 L19 10 L22 14" stroke="#4db8c8" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M19 10 L19 24" stroke="#4db8c8" stroke-width="1" stroke-dasharray="2 2"/>
+        <rect x="17.5" y="4.5" width="3" height="2.5" rx=".4" fill="#0d9488"/>
+        <line x1="8" y1="24" x2="30" y2="24" stroke="#0d9488" stroke-width="1.2"/>
+        <line x1="6" y1="24" x2="8" y2="24" stroke="#0d9488" stroke-width="2" stroke-linecap="round"/>
+        <line x1="30" y1="24" x2="32" y2="24" stroke="#0d9488" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="footer-name">New Grad Finances</span>
+  </a>
+  <p>Educational use only. Not financial advice. &nbsp;|&nbsp; No products sold or promoted.</p>
+  <p style="margin-top:.5rem;">Questions or feedback? <a href="mailto:asiyufy@south.edu">asiyufy@south.edu</a></p>
+</footer>
+
+<script>
+  /* =====================================================================
+     YOUR VIDEOS: edit this list to add, remove, or reorder videos.
+     file   = path to the MP4 in your repo, exactly as named (spaces are fine)
+              for example "videos/my clip.mp4"; leave it empty ("") for a "Coming soon" card
+     credit = creator's name, shown as "Video by ..." (leave "" if unknown)
+     poster = optional thumbnail image (for example "videos/rap.jpg");
+              if empty, the first frame of the video is used
+     topic, title, desc = text shown on the card (topics become the filter buttons)
+     ===================================================================== */
+  const VIDEOS = [
+    { topic: "Student Loans", title: "Can You Trust Public Service Loan Forgiveness?", credit: "The Ramsey Show",
+      file: "Can You Trust the Public Service Loan Forgiveness Program.mp4" },
+    { topic: "Student Loans", title: "Student Loans and Amortization", credit: "George Kamel",
+      file: "videos/Student Loans and Amoritization George Kamel tik tok clip.mp4" },
+    { topic: "Student Loans", title: "When Should I Pay Off My Student Loans?", credit: "The Money Guys",
+      file: "videos/Loans Money Guys When Should I Pay Off My Student Loans.mp4" },
+    { topic: "Student Loans", title: "How I Became Debt Free With $148K in Student Debt", credit: "",
+      file: "videos/How I became a debt free with 148k in total student debt 2 5 years school.mp4" },
+    { topic: "Debt", title: "Debt Snowball vs Debt Avalanche", credit: "",
+      file: "How to pay off debt Debt Snowball vs Debt Avalanche.mp4" },
+    { topic: "Debt", title: "Stop Letting Debt Steal From Your Future", credit: "George Kamel",
+      file: "Stop Letting Debt Steal From Your Future George Kamel.mp4" },
+    { topic: "Cars", title: "How to Drive Free Cars for Life", credit: "Ramsey Solutions",
+      file: "How to Drive Free Cars for LIFE .mp4" },
+    { topic: "Cars", title: "Drive a Paid Off Car? Be Grateful", credit: "",
+      file: "If you drive a paid off car take a moment and be grateful.mp4" },
+    { topic: "Investing", title: "Investing at 25 vs 35: Guess the Difference", credit: "Erika",
+      file: "Investing from 25 vs 35 guess the difference Erika.mp4" },
+    { topic: "Investing", title: "The Biggest Misconception About Investing", credit: "Erika",
+      file: "videos/The biggest misconception around investing Erika.mp4" },
+    { topic: "Investing", title: "Lifestyle Inflation", credit: "Erika",
+      file: "videos/Erika youtube short lifestyle inflation Erika.mp4" }
+  ];
+
+  const grid = document.getElementById('videoGrid');
+  const modal = document.getElementById('modal');
+  const player = document.getElementById('player');
+  let lastFocus = null;
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function url(path) { return encodeURI(path); }
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec <= 0) return '';
+    const m = Math.floor(sec / 60), s = Math.round(sec % 60);
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  VIDEOS.forEach((v, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.dataset.topic = v.topic || '';
+    card.className = 'video-card';
+    const hasFile = !!v.file;
+    if (!hasFile) card.disabled = true;
+
+    let thumbInner;
+    if (!hasFile) {
+      thumbInner = '<div class="soon">Coming soon</div>';
+    } else if (v.poster) {
+      thumbInner = '<img src="' + esc(url(v.poster)) + '" alt="" loading="lazy">';
+    } else {
+      /* #t=0.5 asks the browser to show a frame half a second in as the thumbnail */
+      thumbInner = '<video src="' + esc(url(v.file)) + '#t=0.5" preload="metadata" muted playsinline></video>';
+    }
+    if (hasFile) {
+      thumbInner += '<div class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div><div class="duration" id="dur' + i + '"></div>';
+    }
+
+    card.innerHTML =
+      '<div class="thumb">' + thumbInner + '</div>' +
+      '<div class="card-body">' +
+        (v.topic ? '<div class="card-topic">' + esc(v.topic) + '</div>' : '') +
+        '<div class="card-title">' + esc(v.title) + '</div>' +
+        (v.desc ? '<div class="card-desc">' + esc(v.desc) + '</div>' : '') +
+        (v.credit ? '<div class="card-credit">Video by ' + esc(v.credit) + '</div>' : '') +
+      '</div>';
+
+    if (hasFile) {
+      card.setAttribute('aria-label', 'Play video: ' + v.title);
+      card.addEventListener('click', () => openVideo(v));
+      /* show the video's length on the thumbnail */
+      const probe = document.createElement('video');
+      probe.preload = 'metadata';
+      probe.src = url(v.file);
+      probe.addEventListener('loadedmetadata', () => {
+        const d = document.getElementById('dur' + i);
+        if (d) d.textContent = fmtTime(probe.duration);
+      });
+    }
+    grid.appendChild(card);
+  });
+
+  /* Topic filter buttons, built from the topics in the list */
+  const topics = ['All'].concat([...new Set(VIDEOS.map(v => v.topic).filter(Boolean))]);
+  const filterBox = document.getElementById('filters');
+  topics.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (t === 'All' ? ' active' : '');
+    b.textContent = t;
+    b.addEventListener('click', () => {
+      filterBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
+      grid.querySelectorAll('.video-card').forEach(c => c.classList.toggle('hidden', t !== 'All' && c.dataset.topic !== t));
+    });
+    filterBox.appendChild(b);
+  });
+
+  function openVideo(v) {
+    lastFocus = document.activeElement;
+    document.getElementById('modalTitle').textContent = v.title;
+    document.getElementById('modalDesc').textContent = [v.desc, v.credit ? 'Video by ' + v.credit : ''].filter(Boolean).join(' · ');
+    player.src = url(v.file);
+    if (v.poster) player.poster = url(v.poster); else player.removeAttribute('poster');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modalClose').focus();
+    const p = player.play();
+    if (p && p.catch) p.catch(() => {}); /* some browsers block autoplay; controls still work */
+  }
+  function closeVideo() {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById('modalClose').addEventListener('click', closeVideo);
+  modal.addEventListener('click', e => { if (e.target === modal) closeVideo(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeVideo(); });
+</script>
+
+</body>
+</html>
