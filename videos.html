@@ -89,6 +89,13 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
 .book-links a{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
 .book-links a:hover{background:var(--accent);color:#fff}
 
+/* ── PODCASTS ── */
+.pod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:1.2rem}
+.pod-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;display:flex;gap:.9rem;align-items:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.pod-icon{width:46px;height:46px;border-radius:10px;background:linear-gradient(160deg,var(--navy),#0d111a);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pod-name{font-size:16px;font-weight:700;color:var(--navy);line-height:1.3}
+.pod-host{font-size:12.5px;color:var(--muted);margin:.15rem 0 .55rem;line-height:1.45}
+
 /* ── MODAL PLAYER ── */
 .modal{position:fixed;inset:0;z-index:500;background:rgba(5,8,14,.86);display:none;align-items:center;justify-content:center;padding:1.5rem}
 .modal.open{display:flex}
@@ -162,6 +169,13 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
   <div class="book-grid" id="bookGrid"></div>
 </div>
 
+<!-- Podcasts -->
+<div class="books-section">
+  <div class="section-head">Podcasts by These Creators</div>
+  <p class="books-intro">Prefer to listen? These shows are <strong>FREE</strong> on Apple Podcasts, Spotify and YouTube. Perfect for the commute to clinicals.</p>
+  <div class="pod-grid" id="podGrid"></div>
+</div>
+
 <!-- Modal player -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-inner">
@@ -206,6 +220,8 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
      topic, title, desc = text shown on the card (topics become the filter buttons)
      ===================================================================== */
   const VIDEOS = [
+    { topic: "Budgeting", title: "What a $60K Salary Really Takes Home", credit: "Anthony O'Neal",
+      file: "videos/What a 60k take home really is Anthony O.mp4" },
     { topic: "Student Loans", title: "Can You Trust Public Service Loan Forgiveness?", credit: "The Ramsey Show",
       file: "Can You Trust the Public Service Loan Forgiveness Program.mp4" },
     { topic: "Student Loans", title: "Student Loans and Amortization", credit: "George Kamel",
@@ -237,9 +253,7 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
     { topic: "Budgeting", title: "Lifestyle Inflation", credit: "Erika Kullberg",
       file: "videos/Erika youtube short lifestyle inflation Erika.mp4" },
     { topic: "Investing", title: "Turn a $70K Income Into $1M in Wealth", credit: "Anthony O'Neal",
-      file: "videos/Turn 70K Income to 1M Wealth Anthony O.mp4" },
-    { topic: "Budgeting", title: "What a $60K Salary Really Takes Home", credit: "Anthony O'Neal",
-      file: "videos/What a 60k take home really is Anthony O.mp4" }
+      file: "videos/Turn 70K Income to 1M Wealth Anthony O.mp4" }
   ];
 
   const grid = document.getElementById('videoGrid');
@@ -342,6 +356,48 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
     const img = card.querySelector('img');
     if (img) img.addEventListener('error', () => { img.parentNode.innerHTML = fallback; });
     bookGrid.appendChild(card);
+  });
+
+  /* =====================================================================
+     PODCASTS: edit this list to add or remove shows. Leave a link "" to hide it.
+     ===================================================================== */
+  const PODCASTS = [
+    { name: "The Table with Anthony O'Neal", host: "Anthony O'Neal",
+      apple: "https://podcasts.apple.com/us/podcast/id1543458790",
+      spotify: "https://open.spotify.com/show/1DnGlzL7NBkDxGrlfCjCKf",
+      youtube: "https://www.youtube.com/@anthonyoneal" },
+    { name: "George Kamel", host: "George Kamel",
+      apple: "https://podcasts.apple.com/us/podcast/id1751296535",
+      spotify: "https://open.spotify.com/show/7IoPNtknM8HfOo9F5cFJba",
+      youtube: "https://www.youtube.com/@GeorgeKamel" },
+    { name: "Erika Taught Me", host: "Erika Kullberg",
+      apple: "https://podcasts.apple.com/us/podcast/id1650076906",
+      spotify: "https://open.spotify.com/show/3y96eFtH6UXbnQpaR1YCGh",
+      youtube: "https://www.youtube.com/@erika2" },
+    { name: "Money Guy Show", host: "Brian Preston and Bo Hanson",
+      apple: "https://podcasts.apple.com/us/podcast/id121362031",
+      spotify: "https://open.spotify.com/show/0W7lo4UBMghDAdrTBCTXXW",
+      youtube: "https://www.youtube.com/@MoneyGuyShow" },
+    { name: "The Ramsey Show", host: "Dave Ramsey with co-hosts including Jade Warshaw and George Kamel",
+      apple: "https://podcasts.apple.com/us/podcast/id77001367",
+      spotify: "https://open.spotify.com/show/5exfRPDNCBHmntEkJrlLmX",
+      youtube: "https://www.youtube.com/@TheRamseyShow" }
+  ];
+
+  const podGrid = document.getElementById('podGrid');
+  const micIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>';
+  PODCASTS.forEach(pc => {
+    const card = document.createElement('div');
+    card.className = 'pod-card';
+    const links = [['Apple', pc.apple], ['Spotify', pc.spotify], ['YouTube', pc.youtube]]
+      .filter(l => l[1])
+      .map(l => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + l[0] + '</a>').join('');
+    card.innerHTML =
+      '<div class="pod-icon">' + micIcon + '</div>' +
+      '<div><div class="pod-name">' + esc(pc.name) + '</div>' +
+      '<div class="pod-host">' + esc(pc.host) + '</div>' +
+      '<div class="book-links">' + links + '</div></div>';
+    podGrid.appendChild(card);
   });
 
   /* Topic filter buttons, built from the topics in the list */
