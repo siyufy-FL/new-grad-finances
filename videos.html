@@ -134,6 +134,64 @@ a.book-cover:hover .cover-cta,a.book-cover:focus-visible .cover-cta{opacity:1;tr
 .pod-name{font-size:16px;font-weight:700;color:var(--navy);line-height:1.3}
 .pod-host{font-size:12.5px;color:var(--muted);margin:.15rem 0 .55rem;line-height:1.45}
 
+/* ── CALCULATOR ── */
+.calc{display:grid;grid-template-columns:320px 1fr;background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);margin-top:1.2rem}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#calculator{padding-left:1rem;padding-right:1rem}.calc-inputs{padding:1.3rem 1.1rem}}
+.calc-inputs{background:radial-gradient(500px 260px at 100% 0%,rgba(13,148,136,.28),transparent 60%),linear-gradient(165deg,#1c2b3a,#121b27);padding:1.6rem 1.4rem;display:flex;flex-direction:column;gap:1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field>span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.input-wrap{display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:0 .8rem;transition:border-color .2s,background .2s}
+.input-wrap:focus-within{border-color:#5eead4;background:rgba(255,255,255,.11)}
+.input-wrap em{font-style:normal;color:rgba(255,255,255,.55);font-size:15px}
+.input-wrap em.suffix{font-family:var(--mono);font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.input-wrap input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:inherit;font-size:18px;font-weight:700;padding:.65rem .4rem;outline:none}
+.input-wrap input::placeholder{color:rgba(255,255,255,.35);font-weight:400;font-size:14px}
+.weekly{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.wk{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:.6rem 0;border-radius:10px;cursor:pointer;transition:all .2s var(--ease)}
+.wk:hover{border-color:#5eead4}
+.wk.active{background:#0d9488;border-color:#5eead4;box-shadow:0 0 0 3px rgba(94,234,212,.2)}
+.input-wrap.custom{margin-top:.15rem}
+.calc-btn{margin-top:.4rem;background:linear-gradient(180deg,#14b8a6,#0d9488);color:#fff;border:0;border-radius:12px;font:inherit;font-size:19px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1rem;cursor:pointer;box-shadow:0 10px 24px rgba(13,148,136,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s var(--ease),box-shadow .2s}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(13,148,136,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.calc-btn:active{transform:translateY(0)}
+.calc-error{color:#fca5a5;font-size:13px;line-height:1.5}
+.calc-results{padding:1.6rem 1.5rem;min-width:0}
+.calc-empty{height:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.5rem;color:var(--muted)}
+.calc-empty-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(165deg,#1c2b3a,#121b27);display:flex;align-items:center;justify-content:center;margin-bottom:.4rem}
+.calc-empty b{color:var(--navy);font-size:17px}
+.calc-empty span{font-size:13.5px;max-width:320px;line-height:1.55}
+.res-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem;margin-bottom:1rem}
+.res-head h3{font-size:19px;color:var(--navy)}
+.res-head p{font-size:12.5px;color:var(--muted)}
+.res-big{background:linear-gradient(135deg,rgba(13,148,136,.1),rgba(74,159,212,.08));border:1px solid rgba(13,148,136,.25);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.1rem}
+.res-big span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.res-big b{display:block;font-size:clamp(28px,5vw,38px);color:var(--navy);line-height:1.15;margin:.2rem 0}
+.res-big small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.res-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.res-table th,.res-table td{padding:.65rem .7rem;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border)}
+.res-table th:first-child,.res-table td:first-child{text-align:left}
+.res-table thead th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.res-table td:first-child b{display:block;color:var(--navy);font-size:14px}
+.res-table td:first-child small{color:var(--muted);font-size:11.5px}
+.res-table td{color:var(--stone);font-weight:700;font-variant-numeric:tabular-nums}
+.res-table .sel{background:rgba(13,148,136,.08);color:#0f766e}
+.res-table thead .sel{color:#0f766e}
+.res-table tbody tr:last-child td{border-bottom:0}
+.chart{margin-top:1.4rem}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:.8rem;font-size:12.5px;color:var(--muted)}
+.chart-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:end;height:220px;border-bottom:1px solid var(--border);padding-top:1.4rem}
+.bar-group{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:100%}
+.bar{flex:1;max-width:30px;border-radius:6px 6px 2px 2px;position:relative;height:0;transition:height .9s var(--ease)}
+.bar b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10px;color:var(--navy);white-space:nowrap;margin-bottom:3px;font-weight:700}
+.bar-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:.5rem;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+@media(max-width:560px){.bars{gap:.4rem;height:190px}.bar-labels{gap:.4rem}.bar b{display:none}.bar-group{gap:2px}.calc-results{padding:1.2rem 1rem}}
+.pwk{display:none}
+@media(max-width:560px){.res-table{font-size:12.5px}.res-table th,.res-table td{padding:.55rem .3rem}.res-table td:first-child b{font-size:13px}.res-table thead th{font-size:9px;letter-spacing:.04em}.pw{display:none}.pwk{display:inline}.res-head h3{font-size:17px}}
+.calc-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:1rem;max-width:820px}
+
 /* ── MODAL PLAYER ── */
 .modal{position:fixed;inset:0;z-index:500;background:rgba(5,8,14,.86);display:none;align-items:center;justify-content:center;padding:1.5rem}
 .modal.open{display:flex}
@@ -194,12 +252,10 @@ a.book-cover:hover .cover-cta,a.book-cover:focus-visible .cover-cta{opacity:1;tr
 
 <!-- Videos -->
 <div class="videos-section">
-  <div class="section-head">Browse by Creator</div>
-  <div class="creator-row" id="creatorRow"></div>
   <div class="section-head" id="allVideos">All Videos</div>
   <div class="filters" id="filters"></div>
   <div class="video-grid" id="videoGrid"></div>
-  <p class="empty-msg" id="emptyMsg" hidden>No videos match both filters. Try another topic or tap the creator again to clear it.</p>
+  <p class="empty-msg" id="emptyMsg" hidden>No videos in this topic yet.</p>
   <p style="font-size:12px;color:var(--muted);margin-top:2rem;line-height:1.6;">Videos are shared for educational purposes and belong to their creators. Views expressed are the creators' own and are not financial advice.</p>
 </div>
 
@@ -216,6 +272,47 @@ a.book-cover:hover .cover-cta,a.book-cover:focus-visible .cover-cta{opacity:1;tr
   <div class="section-head">Podcasts by These Creators</div>
   <p class="books-intro">Prefer to listen? These shows are <strong>FREE</strong> on Apple Podcasts, Spotify and YouTube. Perfect for the commute to clinicals.</p>
   <div class="pod-grid" id="podGrid"></div>
+</div>
+
+<!-- Investment calculator -->
+<div class="books-section" id="calculator">
+  <div class="section-head">Investment Growth Calculator</div>
+  <p class="books-intro">See what a small weekly habit can turn into. Enter your numbers, pick a weekly amount and tap <strong>Calculate</strong>.</p>
+  <div class="calc">
+    <form class="calc-inputs" id="calcForm" novalidate>
+      <label class="field">
+        <span>Starting investment</span>
+        <div class="input-wrap"><em>$</em><input id="cStart" type="number" inputmode="decimal" min="0" step="100" value="2500"></div>
+      </label>
+      <label class="field">
+        <span>Starting age</span>
+        <div class="input-wrap"><input id="cAge" type="number" inputmode="numeric" min="16" max="80" step="1" value="28"><em class="suffix">years</em></div>
+      </label>
+      <label class="field">
+        <span>Annual return</span>
+        <div class="input-wrap"><input id="cRate" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="9.5"><em class="suffix">%</em></div>
+      </label>
+      <div class="field">
+        <span>Weekly contribution</span>
+        <div class="weekly" id="cWeekly" role="group" aria-label="Weekly contribution">
+          <button type="button" class="wk active" data-amt="25">$25</button>
+          <button type="button" class="wk" data-amt="50">$50</button>
+          <button type="button" class="wk" data-amt="75">$75</button>
+        </div>
+        <div class="input-wrap custom"><em>$</em><input id="cCustom" type="number" inputmode="decimal" min="0" step="5" placeholder="Custom amount"><em class="suffix">/ week</em></div>
+      </div>
+      <button type="submit" class="calc-btn">Calculate</button>
+      <p class="calc-error" id="calcError" hidden></p>
+    </form>
+    <div class="calc-results" id="calcResults" aria-live="polite">
+      <div class="calc-empty">
+        <div class="calc-empty-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg></div>
+        <b>Your results will show here</b>
+        <span>We will compare $25, $50 and $75 a week at 10, 20, 30 and 40 years.</span>
+      </div>
+    </div>
+  </div>
+  <p class="calc-note">Hypothetical example for education only. Returns are not guaranteed, real investments go up and down, and this is not financial advice. Assumes a steady annual return compounded weekly, with contributions added at the end of each week. Taxes, fees and inflation are not included.</p>
 </div>
 
 <!-- Modal player -->
@@ -326,7 +423,7 @@ a.book-cover:hover .cover-cta,a.book-cover:focus-visible .cover-cta{opacity:1;tr
   const player = document.getElementById('player');
   let lastFocus = null;
 
-  /* CREATORS: the round buttons above the videos. match = text found in a video's credit */
+  /* CREATORS: used to count creators in the header. match = text found in a video's credit */
   const CREATORS = [
     { name: "Anthony O'Neal", short: "AO", match: ["Anthony"], color: "#b45309" },
     { name: "Ramit Sethi", short: "RS", match: ["Ramit"], color: "#7c3aed" },
@@ -526,30 +623,6 @@ a.book-cover:hover .cover-cta,a.book-cover:focus-visible .cover-cta{opacity:1;tr
     filterBox.appendChild(b);
   });
 
-  const creatorRow = document.getElementById('creatorRow');
-  CREATORS.forEach(cr => {
-    const count = VIDEOS.filter(v => creatorOf(v) === cr.name).length;
-    if (!count) return;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'creator';
-    b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<span class="avatar" style="--c:' + cr.color + '">' + esc(cr.short) + '</span>' +
-      '<span class="cr-name">' + esc(cr.name) + '</span>' +
-      '<span class="cr-count">' + count + (count === 1 ? ' video' : ' videos') + '</span>';
-    b.addEventListener('click', () => {
-      curCreator = curCreator === cr.name ? '' : cr.name;
-      creatorRow.querySelectorAll('.creator').forEach(x => {
-        const on = x === b && curCreator === cr.name;
-        x.classList.toggle('active', on);
-        x.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      applyFilters();
-      document.getElementById('allVideos').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    creatorRow.appendChild(b);
-  });
-
   /* Quick facts in the header area */
   const creatorCount = new Set(VIDEOS.map(creatorOf).filter(Boolean)).size;
   document.getElementById('heroStats').innerHTML = [
@@ -579,6 +652,90 @@ a.book-cover:hover .cover-cta,a.book-cover:focus-visible .cover-cta{opacity:1;tr
   document.getElementById('modalClose').addEventListener('click', closeVideo);
   modal.addEventListener('click', e => { if (e.target === modal) closeVideo(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeVideo(); });
+
+  /* =====================================================================
+     INVESTMENT CALCULATOR
+     Growth = starting amount compounded weekly at the annual rate,
+     plus each weekly contribution added at the end of the week.
+     ===================================================================== */
+  (function () {
+    const COMPARE = [25, 50, 75];
+    const COLORS = { 25: '#4a9fd4', 50: '#0d9488', 75: '#1c2b3a', custom: '#b45309' };
+    const YEARS = [10, 20, 30, 40];
+    const form = document.getElementById('calcForm');
+    const out = document.getElementById('calcResults');
+    const err = document.getElementById('calcError');
+    const custom = document.getElementById('cCustom');
+    const weeklyBtns = [...document.querySelectorAll('.wk')];
+    let picked = 25;
+
+    weeklyBtns.forEach(b => b.addEventListener('click', () => {
+      picked = Number(b.dataset.amt);
+      custom.value = '';
+      weeklyBtns.forEach(x => x.classList.toggle('active', x === b));
+    }));
+    custom.addEventListener('input', () => {
+      const v = parseFloat(custom.value);
+      if (v > 0) { picked = v; weeklyBtns.forEach(x => x.classList.toggle('active', Number(x.dataset.amt) === v)); }
+    });
+
+    function grow(start, weekly, ratePct, years) {
+      const n = Math.round(years * 52);
+      const r = Math.pow(1 + ratePct / 100, 1 / 52) - 1;
+      if (r === 0) return start + weekly * n;
+      const f = Math.pow(1 + r, n);
+      return start * f + weekly * (f - 1) / r;
+    }
+    const money = v => '$' + Math.round(v).toLocaleString('en-US');
+    function short(v) {
+      if (v >= 1e6) return '$' + (v / 1e6).toFixed(v >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M';
+      if (v >= 1e3) return '$' + Math.round(v / 1e3) + 'K';
+      return '$' + Math.round(v);
+    }
+    const fmtAmt = a => '$' + (Number.isInteger(a) ? a : a.toFixed(2));
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const start = parseFloat(document.getElementById('cStart').value) || 0;
+      const age = parseInt(document.getElementById('cAge').value, 10);
+      const rate = parseFloat(document.getElementById('cRate').value);
+      const errors = [];
+      if (start < 0) errors.push('Starting investment cannot be negative.');
+      if (!(age >= 16 && age <= 80)) errors.push('Enter a starting age between 16 and 80.');
+      if (!(rate >= 0 && rate <= 20)) errors.push('Enter an annual return between 0% and 20%.');
+      if (!(picked > 0)) errors.push('Pick a weekly amount.');
+      err.hidden = !errors.length; err.textContent = errors.join(' ');
+      if (errors.length) return;
+
+      const cols = COMPARE.includes(picked) ? COMPARE.slice() : COMPARE.concat([picked]);
+      const key = a => COMPARE.includes(a) ? a : 'custom';
+      const rows = YEARS.map(y => ({ y, age: age + y, vals: cols.map(a => grow(start, a, rate, y)) }));
+      const max = Math.max(...rows.map(r => Math.max(...r.vals)));
+      const pickedIdx = cols.indexOf(picked);
+      const final = rows[rows.length - 1].vals[pickedIdx];
+      const putIn = start + picked * 52 * YEARS[YEARS.length - 1];
+
+      let html = '<div class="res-head"><h3>Your growth at ' + rate + '% a year</h3><p>Starting with ' + money(start) + ' at age ' + age + '</p></div>';
+      html += '<div class="res-big"><span>' + fmtAmt(picked) + ' a week until age ' + (age + 40) + '</span><b>' + money(final) + '</b>' +
+              '<small>You would put in ' + money(putIn) + '. The rest is growth.</small></div>';
+      html += '<div class="table-wrap"><table class="res-table"><thead><tr><th>Milestone</th>' +
+              cols.map((a, i) => '<th class="' + (i === pickedIdx ? 'sel' : '') + '">' + fmtAmt(a) + '<span class="pw"> / week</span><span class="pwk">/wk</span></th>').join('') + '</tr></thead><tbody>' +
+              rows.map(r => '<tr><td><b>Age ' + r.age + '</b><small>' + r.y + ' years</small></td>' +
+                r.vals.map((v, i) => '<td class="' + (i === pickedIdx ? 'sel' : '') + '">' + money(v) + '</td>').join('') + '</tr>').join('') +
+              '</tbody></table></div>';
+      html += '<div class="chart"><div class="chart-legend">' +
+              cols.map(a => '<span><i style="background:' + COLORS[key(a)] + '"></i>' + fmtAmt(a) + ' / week</span>').join('') + '</div>' +
+              '<div class="bars">' + rows.map(r => '<div class="bar-group">' +
+                r.vals.map((v, i) => '<div class="bar" data-h="' + (v / max * 100).toFixed(2) + '" style="background:' + COLORS[key(cols[i])] + '" title="' + fmtAmt(cols[i]) + ' a week, age ' + r.age + ': ' + money(v) + '">' +
+                  (r.y >= 30 || cols.length === 3 ? '<b>' + short(v) + '</b>' : '') + '</div>').join('') + '</div>').join('') + '</div>' +
+              '<div class="bar-labels">' + rows.map(r => '<span>Age ' + r.age + '</span>').join('') + '</div></div>';
+      out.innerHTML = html;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        out.querySelectorAll('.bar').forEach(b => { b.style.height = b.dataset.h + '%'; });
+      }));
+      if (window.innerWidth < 820) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
 </script>
 
 </body>
