@@ -678,6 +678,8 @@ a.book-cover:hover .cover-cta,a.book-cover:focus-visible .cover-cta{opacity:1;tr
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
     document.getElementById('modalClose').focus();
+    /* count the play in GoatCounter (invisible to visitors) */
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'video: ' + v.title, title: v.title, event: true }); } catch (e) {}
     const p = player.play();
     if (p && p.catch) p.catch(() => {}); /* some browsers block autoplay; controls still work */
   }
@@ -778,5 +780,7 @@ a.book-cover:hover .cover-cta,a.book-cover:focus-visible .cover-cta{opacity:1;tr
   })();
 </script>
 
+<script data-goatcounter="https://newgradfinances.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
