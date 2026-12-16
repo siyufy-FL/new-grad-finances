@@ -11,8 +11,13 @@
   --accent:#0d9488;--navy:#1c2b3a;--stone:#292524;--muted:#78716c;
   --border:#dde3dd;
   --mono:"DM Mono",monospace;--sans:"Carlito","Calibri",sans-serif;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.05);
+  --shadow-lg:0 4px 10px rgba(16,24,40,.06),0 18px 40px rgba(16,24,40,.12);
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
-body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
+body{font-family:var(--sans);background:#f3f5f3;color:var(--stone);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* ── STICKY HEADER ── */
 .site-header{position:sticky;top:0;z-index:200;background:#0d111a;border-bottom:2px solid #0d9488;padding:.75rem 1.5rem;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(0,0,0,.35)}
@@ -29,7 +34,27 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
 @media(max-width:480px){.hdr-badge{display:none}.hdr-tag{display:none}}
 
 /* ── HERO ── */
-.hero{background:var(--navy);padding:2.75rem 1.5rem}
+.hero{background:radial-gradient(900px 380px at 88% -20%,rgba(13,148,136,.30),transparent 62%),radial-gradient(700px 300px at -10% 120%,rgba(74,159,212,.16),transparent 60%),linear-gradient(165deg,#1c2b3a 0%,#121b27 100%);padding:3rem 1.5rem 2.6rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.stat{display:flex;align-items:baseline;gap:.45rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:.55rem .95rem;backdrop-filter:blur(4px)}
+.stat b{font-size:22px;color:#fff;font-weight:700;line-height:1}
+.stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.stat:last-child b{color:#5eead4}
+@media(max-width:480px){.stat{padding:.45rem .7rem}.stat b{font-size:18px}}
+
+/* ── CREATORS ── */
+.creator-row{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;margin-bottom:2.2rem}
+@media(max-width:900px){.creator-row{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.creator-row{grid-template-columns:repeat(3,1fr);gap:.5rem}}
+.creator{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1rem .5rem .85rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+.creator:hover,.creator:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--c,var(--accent));outline:none}
+.creator.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,148,136,.22),var(--shadow-lg)}
+.avatar{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:19px;letter-spacing:.04em;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),var(--c);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--c),0 6px 14px rgba(0,0,0,.18);margin-bottom:.35rem}
+.creator.active .avatar{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent),0 6px 14px rgba(0,0,0,.18)}
+.cr-name{font-size:13.5px;font-weight:700;color:var(--navy);text-align:center;line-height:1.25}
+.cr-count{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:480px){.avatar{width:46px;height:46px;font-size:15px}.cr-name{font-size:12px}}
+.empty-msg{font-size:14px;color:var(--muted);text-align:center;padding:2rem 1rem;background:#fff;border:1px dashed var(--border);border-radius:12px}
 .hero-inner{max-width:1000px;margin:0 auto}
 .hero-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(13,148,136,.15);border:1px solid rgba(13,148,136,.38);color:#5eead4;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:1.1rem}
 .hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:#5eead4;flex-shrink:0}
@@ -39,28 +64,33 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
 
 /* ── GRID ── */
 .videos-section{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
-.section-head{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-bottom:.8rem;border-bottom:1px solid var(--stone);margin-bottom:1.5rem}
+.section-head{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);padding-bottom:.8rem;border-bottom:1px solid rgba(41,37,36,.25);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem;scroll-margin-top:80px}
+.section-head::before{content:'';width:18px;height:2px;background:var(--accent);border-radius:2px}
 .video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
 @media(max-width:900px){.video-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.video-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}}
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
-.chip{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:#fff;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:#fff;border:1px solid var(--border);color:var(--muted);padding:7px 13px;border-radius:999px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:all .2s var(--ease)}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .video-card.hidden{display:none}
 
-.video-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;padding:0;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
-.video-card:hover,.video-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12);border-color:var(--accent);outline:none}
+.video-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;padding:0;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.video-card:hover,.video-card:focus-visible{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(13,148,136,.55);outline:none}
 .video-card[disabled]{cursor:default;opacity:.75}
 .video-card[disabled]:hover{transform:none;box-shadow:0 1px 3px rgba(0,0,0,.05);border-color:var(--border)}
 
 .thumb{position:relative;aspect-ratio:3/4;background:#0d111a;overflow:hidden}
-.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35))}
-.thumb .play span{width:54px;height:54px;border-radius:50%;background:rgba(13,148,136,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .2s}
-.video-card:hover .play span{transform:scale(1.08)}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .5s var(--ease)}
+.video-card:hover .thumb img{transform:scale(1.05)}
+.thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45));transition:background .3s}
+.thumb .play span{width:54px;height:54px;border-radius:50%;background:rgba(13,148,136,.9);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 6px rgba(255,255,255,.16);opacity:.88;transform:scale(.92);transition:transform .3s var(--ease),opacity .3s}
+.video-card:hover .play{background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.5))}
+.video-card:hover .play span{transform:scale(1.06);opacity:1}
+@media(hover:none){.thumb .play span{opacity:1;transform:none;width:46px;height:46px}}
 .thumb .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.duration{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:4px}
+.duration{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:6px;backdrop-filter:blur(4px)}
+.duration:empty{display:none}
 
 .card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.3rem}
 .card-topic{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
@@ -77,21 +107,28 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
 .book-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
 @media(max-width:900px){.book-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.book-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}}
-.book-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.book-cover{aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#eef1ee;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-.book-cover img{width:100%;height:100%;object-fit:contain;display:block;background:#eef1ee}
+.book-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.book-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.book-cover{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#eef1ee;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.16);text-decoration:none}
+a.book-cover:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.book-cover img{width:100%;height:100%;object-fit:contain;display:block;background:#eef1ee;transition:transform .5s var(--ease)}
+a.book-cover:hover img{transform:scale(1.04)}
+.cover-cta{position:absolute;left:50%;bottom:10px;transform:translate(-50%,6px);background:rgba(13,148,136,.95);color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .25s,transform .25s var(--ease);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+a.book-cover:hover .cover-cta,a.book-cover:focus-visible .cover-cta{opacity:1;transform:translate(-50%,0)}
+@media(hover:none){.cover-cta{opacity:1;transform:translate(-50%,0)}}
 .cover-fallback{width:100%;height:100%;background:linear-gradient(160deg,var(--navy),#0d111a);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:1rem;gap:.5rem;text-align:left}
 .cover-fallback b{font-size:15px;line-height:1.25}
 .cover-fallback span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#5eead4}
 .book-title{font-size:14px;font-weight:700;color:var(--navy);line-height:1.3;margin-top:.25rem}
 .book-author{font-size:12px;color:var(--muted)}
 .book-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.35rem}
-.book-links a{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+.book-links a{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);transition:background .2s,color .2s}
 .book-links a:hover{background:var(--accent);color:#fff}
 
 /* ── PODCASTS ── */
 .pod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:1.2rem}
-.pod-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;display:flex;gap:.9rem;align-items:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.pod-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.2rem;display:flex;gap:.95rem;align-items:flex-start;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.pod-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
 .pod-art{width:76px;height:76px;border-radius:10px;object-fit:cover;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .pod-icon{width:46px;height:46px;border-radius:10px;background:linear-gradient(160deg,var(--navy),#0d111a);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .pod-name{font-size:16px;font-weight:700;color:var(--navy);line-height:1.3}
@@ -150,22 +187,26 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
   <div class="hero-inner">
     <div class="hero-badge">Video Library</div>
     <h1>Short videos for<br><span>new graduates</span></h1>
-    <p class="hero-sub">Short clips from personal finance creators on student loans, careers, debt, cars, budgeting and investing. Tap any video to watch it right here.</p>
+    <p class="hero-sub">Short clips from personal finance creators on student loans, careers, debt, cars, housing, budgeting and investing. Tap any video to watch it right here.</p>
+    <div class="hero-stats" id="heroStats"></div>
   </div>
 </div>
 
 <!-- Videos -->
 <div class="videos-section">
-  <div class="section-head">All Videos</div>
+  <div class="section-head">Browse by Creator</div>
+  <div class="creator-row" id="creatorRow"></div>
+  <div class="section-head" id="allVideos">All Videos</div>
   <div class="filters" id="filters"></div>
   <div class="video-grid" id="videoGrid"></div>
+  <p class="empty-msg" id="emptyMsg" hidden>No videos match both filters. Try another topic or tap the creator again to clear it.</p>
   <p style="font-size:12px;color:var(--muted);margin-top:2rem;line-height:1.6;">Videos are shared for educational purposes and belong to their creators. Views expressed are the creators' own and are not financial advice.</p>
 </div>
 
 <!-- Books -->
 <div class="books-section">
   <div class="section-head">Books by These Creators</div>
-  <p class="books-intro">Check out the <strong>audiobook or ebook</strong> options for <strong>FREE</strong> at your local library with Libby or Hoopla (availability depends on your library). Or ask for one of these books as your next birthday present! 🎁</p>
+  <p class="books-intro">Tap a cover to borrow it. Check out the <strong>audiobook or ebook</strong> options for <strong>FREE</strong> at your local library with Libby or Hoopla (availability depends on your library). Or ask for one of these books as your next birthday present! 🎁</p>
   <p class="books-intro">Start learning now. Another option is to ask AI something like: <em>"Based on the book <strong>Breaking Free From Broke</strong>, what should I know about student loans?"</em></p>
   <div class="book-grid" id="bookGrid"></div>
 </div>
@@ -222,49 +263,82 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
      ===================================================================== */
   const VIDEOS = [
     { topic: "Budgeting", title: "What a $60K Salary Really Takes Home", credit: "Anthony O'Neal",
-      file: "videos/What a 60k take home really is Anthony O.mp4" },
+      file: "videos/What a 60k take home really is Anthony O.mp4",
+      poster: "videos/thumb-what-a-60k-salary-really-takes-home.jpg", dur: 100 },
     { topic: "Housing", title: "My #1 Rule for Buying a House", credit: "Ramit Sethi",
-      file: "videos/My 1 Rule for Buying a House Ramit Sethi.mp4" },
+      file: "videos/My 1 Rule for Buying a House Ramit Sethi.mp4",
+      poster: "videos/thumb-my-1-rule-for-buying-a-house.jpg", dur: 95 },
     { topic: "Student Loans", title: "Can You Trust Public Service Loan Forgiveness?", credit: "The Ramsey Show",
-      file: "Can You Trust the Public Service Loan Forgiveness Program.mp4" },
+      file: "Can You Trust the Public Service Loan Forgiveness Program.mp4",
+      poster: "videos/thumb-can-you-trust-public-service-loan-forgiv.jpg", dur: 51 },
     { topic: "Student Loans", title: "Student Loans and Amortization", credit: "George Kamel",
-      file: "videos/Student Loans and Amoritization George Kamel tik tok clip.mp4" },
+      file: "videos/Student Loans and Amoritization George Kamel tik tok clip.mp4",
+      poster: "videos/thumb-student-loans-and-amortization.jpg", dur: 50 },
     { topic: "Student Loans", title: "When Should I Pay Off My Student Loans?", credit: "The Money Guy Show",
-      file: "videos/Loans Money Guys When Should I Pay Off My Student Loans.mp4" },
+      file: "videos/Loans Money Guys When Should I Pay Off My Student Loans.mp4",
+      poster: "videos/thumb-when-should-i-pay-off-my-student-loans.jpg", dur: 56 },
     { topic: "Student Loans", title: "How I Became Debt Free With $148K in Student Debt", credit: "",
-      file: "videos/How I became a debt free with 148k in total student debt 2 5 years school.mp4" },
+      file: "videos/How I became a debt free with 148k in total student debt 2 5 years school.mp4",
+      poster: "videos/thumb-how-i-became-debt-free-with-148k-in-stud.jpg", dur: 41 },
     { topic: "Career", title: "New Grad PT: Should I Leave the Low Paying Job I Love?", credit: "The Ramsey Show",
-      file: "videos/New grad PT Neuro setting Ramsey show call.mp4" },
+      file: "videos/New grad PT Neuro setting Ramsey show call.mp4",
+      poster: "videos/thumb-new-grad-pt-should-i-leave-the-low-payin.jpg", dur: 280 },
     { topic: "Debt", title: "Debt Snowball vs Debt Avalanche", credit: "",
-      file: "How to pay off debt Debt Snowball vs Debt Avalanche.mp4" },
+      file: "How to pay off debt Debt Snowball vs Debt Avalanche.mp4",
+      poster: "videos/thumb-debt-snowball-vs-debt-avalanche.jpg", dur: 75 },
     { topic: "Debt", title: "Stop Letting Debt Steal From Your Future", credit: "George Kamel",
-      file: "Stop Letting Debt Steal From Your Future George Kamel.mp4" },
+      file: "Stop Letting Debt Steal From Your Future George Kamel.mp4",
+      poster: "videos/thumb-stop-letting-debt-steal-from-your-future.jpg", dur: 59 },
     { topic: "Debt", title: "The Baby Steps Explained", credit: "Jade Warshaw, The Ramsey Show",
-      file: "videos/Jade explains baby steps.mp4" },
+      file: "videos/Jade explains baby steps.mp4",
+      poster: "videos/thumb-the-baby-steps-explained.jpg", dur: 25 },
     { topic: "Debt", title: "TikToks to Cure Your Financial Anxiety", credit: "George Kamel",
-      file: "videos/Thanks for the encouragement with George paying debts.mp4" },
+      file: "videos/Thanks for the encouragement with George paying debts.mp4",
+      poster: "videos/thumb-tiktoks-to-cure-your-financial-anxiety.jpg", dur: 72 },
     { topic: "Cars", title: "How to Drive Free Cars for Life", credit: "Ramsey Solutions",
-      file: "How to Drive Free Cars for LIFE .mp4" },
+      file: "How to Drive Free Cars for LIFE .mp4",
+      poster: "videos/thumb-how-to-drive-free-cars-for-life.jpg", dur: 336 },
     { topic: "Cars", title: "Drive a Paid Off Car? Be Grateful", credit: "",
-      file: "If you drive a paid off car take a moment and be grateful.mp4" },
+      file: "If you drive a paid off car take a moment and be grateful.mp4",
+      poster: "videos/thumb-drive-a-paid-off-car-be-grateful.jpg", dur: 43 },
     { topic: "Cars", title: "Splitting Car Payments Is Wild", credit: "George Kamel",
-      file: "videos/Splitting Car Payments Is Wild George Kamel.mp4" },
+      file: "videos/Splitting Car Payments Is Wild George Kamel.mp4",
+      poster: "videos/thumb-splitting-car-payments-is-wild.jpg", dur: 48 },
     { topic: "Investing", title: "Investing at 25 vs 35: Guess the Difference", credit: "Erika Kullberg",
-      file: "Investing from 25 vs 35 guess the difference Erika.mp4" },
+      file: "Investing from 25 vs 35 guess the difference Erika.mp4",
+      poster: "videos/thumb-investing-at-25-vs-35-guess-the-differen.jpg", dur: 71 },
     { topic: "Investing", title: "The Biggest Misconception About Investing", credit: "Erika Kullberg",
-      file: "videos/The biggest misconception around investing Erika.mp4" },
+      file: "videos/The biggest misconception around investing Erika.mp4",
+      poster: "videos/thumb-the-biggest-misconception-about-investin.jpg", dur: 23 },
     { topic: "Budgeting", title: "Lifestyle Inflation", credit: "Erika Kullberg",
-      file: "videos/Erika youtube short lifestyle inflation Erika.mp4" },
+      file: "videos/Erika youtube short lifestyle inflation Erika.mp4",
+      poster: "videos/thumb-lifestyle-inflation.jpg", dur: 74 },
     { topic: "Investing", title: "Turn a $70K Income Into $1M in Wealth", credit: "Anthony O'Neal",
-      file: "videos/Turn 70K Income to 1M Wealth Anthony O.mp4" },
+      file: "videos/Turn 70K Income to 1M Wealth Anthony O.mp4",
+      poster: "videos/thumb-turn-a-70k-income-into-1m-in-wealth.jpg", dur: 76 },
     { topic: "Cars", title: "How Long Should You Keep Your Car?", credit: "Ramit Sethi",
-      file: "videos/How Long Should You Keep Your Car with Ramit Sethi.mp4" }
+      file: "videos/How Long Should You Keep Your Car with Ramit Sethi.mp4",
+      poster: "videos/thumb-how-long-should-you-keep-your-car.jpg", dur: 47 }
   ];
 
   const grid = document.getElementById('videoGrid');
   const modal = document.getElementById('modal');
   const player = document.getElementById('player');
   let lastFocus = null;
+
+  /* CREATORS: the round buttons above the videos. match = text found in a video's credit */
+  const CREATORS = [
+    { name: "Anthony O'Neal", short: "AO", match: ["Anthony"], color: "#b45309" },
+    { name: "Ramit Sethi", short: "RS", match: ["Ramit"], color: "#7c3aed" },
+    { name: "George Kamel", short: "GK", match: ["George"], color: "#0d9488" },
+    { name: "Erika Kullberg", short: "EK", match: ["Erika"], color: "#db2777" },
+    { name: "Money Guy", short: "MG", match: ["Money Guy"], color: "#2563eb" },
+    { name: "The Ramsey Show", short: "TR", match: ["Ramsey", "Jade"], color: "#dc2626" }
+  ];
+  function creatorOf(v) {
+    const c = CREATORS.find(c => c.match.some(m => (v.credit || '').includes(m)));
+    return c ? c.name : '';
+  }
 
   function esc(s) {
     return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -280,6 +354,7 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
     const card = document.createElement('button');
     card.type = 'button';
     card.dataset.topic = v.topic || '';
+    card.dataset.creator = creatorOf(v);
     card.className = 'video-card';
     const hasFile = !!v.file;
     if (!hasFile) card.disabled = true;
@@ -288,7 +363,7 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
     if (!hasFile) {
       thumbInner = '<div class="soon">Coming soon</div>';
     } else if (v.poster) {
-      thumbInner = '<img src="' + esc(url(v.poster)) + '" alt="" loading="lazy">';
+      thumbInner = '<img src="' + esc(url(v.poster)) + '" alt="" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async">';
     } else {
       /* #t=0.5 asks the browser to show a frame half a second in as the thumbnail */
       thumbInner = '<video src="' + esc(url(v.file)) + '#t=0.5" preload="metadata" muted playsinline></video>';
@@ -310,13 +385,14 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
       card.setAttribute('aria-label', 'Play video: ' + v.title);
       card.addEventListener('click', () => openVideo(v));
       /* show the video's length on the thumbnail */
-      const probe = document.createElement('video');
-      probe.preload = 'metadata';
-      probe.src = url(v.file);
-      probe.addEventListener('loadedmetadata', () => {
-        const d = document.getElementById('dur' + i);
-        if (d) d.textContent = fmtTime(probe.duration);
-      });
+      const d = card.querySelector('#dur' + i);
+      if (v.dur) { d.textContent = fmtTime(v.dur); }
+      else {
+        const probe = document.createElement('video');
+        probe.preload = 'metadata';
+        probe.src = url(v.file);
+        probe.addEventListener('loadedmetadata', () => { d.textContent = fmtTime(probe.duration); });
+      }
     }
     grid.appendChild(card);
   });
@@ -352,13 +428,17 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
   BOOKS.forEach(bk => {
     const card = document.createElement('div');
     card.className = 'book-card';
+    const borrow = bk.libby || bk.hoopla;
     const fallback = '<div class="cover-fallback"><b>' + esc(bk.title) + '</b><span>' + esc(bk.author) + '</span></div>';
     const links = [
       bk.libby ? '<a href="' + esc(bk.libby) + '" target="_blank" rel="noopener noreferrer">Libby</a>' : '',
       bk.hoopla ? '<a href="' + esc(bk.hoopla) + '" target="_blank" rel="noopener noreferrer">Hoopla</a>' : ''
     ].join('');
     card.innerHTML =
-      '<div class="book-cover">' + (bk.cover ? '<img src="' + esc(bk.cover) + '" alt="Cover of ' + esc(bk.title) + '" loading="lazy">' : fallback) + '</div>' +
+      (borrow ? '<a class="book-cover" href="' + esc(borrow) + '" target="_blank" rel="noopener noreferrer" aria-label="Borrow ' + esc(bk.title) + ' free on ' + (bk.libby ? 'Libby' : 'Hoopla') + '">'
+              : '<div class="book-cover">') +
+        (bk.cover ? '<img src="' + esc(bk.cover) + '" alt="Cover of ' + esc(bk.title) + '" loading="lazy">' : fallback) +
+        (borrow ? '<span class="cover-cta">Borrow free</span></a>' : '</div>') +
       '<div class="book-title">' + esc(bk.title) + '</div>' +
       '<div class="book-author">' + esc(bk.author) + '</div>' +
       '<div class="book-links">' + links + '</div>';
@@ -420,7 +500,18 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
     podGrid.appendChild(card);
   });
 
-  /* Topic filter buttons, built from the topics in the list */
+  /* Filters: topic chips and creator buttons work together */
+  let curTopic = 'All', curCreator = '';
+  const emptyMsg = document.getElementById('emptyMsg');
+  function applyFilters() {
+    let shown = 0;
+    grid.querySelectorAll('.video-card').forEach(c => {
+      const ok = (curTopic === 'All' || c.dataset.topic === curTopic) && (!curCreator || c.dataset.creator === curCreator);
+      c.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    emptyMsg.hidden = shown > 0;
+  }
   const topics = ['All'].concat([...new Set(VIDEOS.map(v => v.topic).filter(Boolean))]);
   const filterBox = document.getElementById('filters');
   topics.forEach(t => {
@@ -430,10 +521,40 @@ body{font-family:var(--sans);background:#f0f2f0;color:var(--stone)}
     b.textContent = t;
     b.addEventListener('click', () => {
       filterBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
-      grid.querySelectorAll('.video-card').forEach(c => c.classList.toggle('hidden', t !== 'All' && c.dataset.topic !== t));
+      curTopic = t; applyFilters();
     });
     filterBox.appendChild(b);
   });
+
+  const creatorRow = document.getElementById('creatorRow');
+  CREATORS.forEach(cr => {
+    const count = VIDEOS.filter(v => creatorOf(v) === cr.name).length;
+    if (!count) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'creator';
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="avatar" style="--c:' + cr.color + '">' + esc(cr.short) + '</span>' +
+      '<span class="cr-name">' + esc(cr.name) + '</span>' +
+      '<span class="cr-count">' + count + (count === 1 ? ' video' : ' videos') + '</span>';
+    b.addEventListener('click', () => {
+      curCreator = curCreator === cr.name ? '' : cr.name;
+      creatorRow.querySelectorAll('.creator').forEach(x => {
+        const on = x === b && curCreator === cr.name;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      applyFilters();
+      document.getElementById('allVideos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    creatorRow.appendChild(b);
+  });
+
+  /* Quick facts in the header area */
+  const creatorCount = new Set(VIDEOS.map(creatorOf).filter(Boolean)).size;
+  document.getElementById('heroStats').innerHTML = [
+    [VIDEOS.length, 'Videos'], [creatorCount, 'Creators'], [BOOKS.length, 'Books'], [PODCASTS.length, 'Podcasts'], ['100%', 'Free']
+  ].map(x => '<div class="stat"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('');
 
   function openVideo(v) {
     lastFocus = document.activeElement;
